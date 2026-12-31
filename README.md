@@ -131,6 +131,7 @@ Then `cargo arena --vs old` says whether your changes helped.
 * **Other crates are fine** as long as they want nothing from outside: no clock, files, network, threads, or random numbers
   from the system. `cargo check-bot` tells you when one does.
 * The bot file can be up to 8 MB.
+* **Your bot gets 256 MB of memory.** If it asks for more, it doesn't get it and usually crashes, and Hapi takes over.
 
 ## bot.json
 
