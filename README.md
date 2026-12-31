@@ -11,8 +11,8 @@ there. New to the game? Read [the rules](RULES.md), or
 ## Start
 
 1. Install Rust with [rustup](https://rustup.rs). The kit installs anything else it needs by itself.
-2. On GitHub, press **Use this template** → **Create a new repository**. Choose **Private** if you want to keep your code to
-   yourself. Then clone your copy and open a terminal in its folder.
+2. On GitHub, press **Use this template** → **Create a new repository**. Choose **Private** if you don't want
+   everyone to see your code. Then clone your copy and open a terminal in its folder.
 3. See how the bot does:
 
    ```sh
@@ -33,8 +33,8 @@ there. New to the game? Read [the rules](RULES.md), or
    This plays a few games with the real file, and says where it is: `out/bot.wasm`.
 7. Push your changes. GitHub tests your bot, builds it, and puts the file in your repository's latest **release**. That
    takes a few minutes; the **Actions** tab shows how far it is.
-8. Open the [Make a bot](https://games.gilalab.dev/bots/make/) page, paste your repository's address, and play against your
-   bot. Is your repository private? Then load the file there yourself: [see below](#keeping-your-code-private).
+8. Open the [Make a bot](https://games.gilalab.dev/bots/make/) page, press **Connect GitHub**, pick your repository, and play
+   against your bot. Is your repository private? [See below](#a-private-repository).
 
 In a hurry? You can load `out/bot.wasm` on that page at any time, without pushing. It stays on your computer.
 
@@ -176,20 +176,23 @@ You can change the bot's description, picture and link there at any time, withou
 * **Your copy is older than this workflow.** Copy [`.github/workflows/check.yml`](.github/workflows/check.yml) from the kit
   into it.
 
-## Keeping your code private
+## A private repository
 
-Every bot on the site has a GitHub repository, and yours can be private. The site can't fetch from a private one, so you
-do that part:
+Every bot on the site has a GitHub repository that you can push to, and yours can be private. On the
+[Make a bot](https://games.gilalab.dev/bots/make/) page, connect GitHub and add the site's app to that repository. It can read
+the repositories you pick and no others, and it can't change anything. The site then fetches your bot from the latest release, as
+it does from a public repository.
 
-1. Get the file: run `cargo check-bot` and take `out/bot.wasm`, or download `bot.wasm` from your repository's latest release.
-2. Load it on the [Make a bot](https://games.gilalab.dev/bots/make/) page, and give your repository's address when you submit.
-   Do the same for each new version.
+**The site's admins can see the code of a bot you submit, also in a private repository.** If you want to publish a bot without
+that, [contact us](https://games.gilalab.dev/feedback/) directly.
 
-Three things to know:
+Also good to know:
 
-* Only you and the site's admin can see the address of a private repository. If a public one turns private, the site takes its
+* Only you and the site's admins can see the address of a private repository. If a public one turns private, the site takes its
   link away.
 * The site sends the compiled file to the browser of anyone who plays your bot. They could copy it and run it elsewhere.
+* To take the access away, press **Disconnect** on that page, and remove the app in your GitHub settings under **Applications**.
+  Your bot stays on the site, but gets no new versions from there.
 * A fork of a public repository is always public. Use **Use this template** to make your copy, not **Fork**.
 
 ## What's in here
