@@ -1,0 +1,11 @@
+{
+  "api": 1,
+  "game": "sunboat",
+  "name": "My Bot",
+  "about": "Plays by simple rules.",
+  "supports": {
+    "players": [2, 3, 4, 5],
+    "traders": [false, true],
+    "suns": [0, 1]
+  }
+}

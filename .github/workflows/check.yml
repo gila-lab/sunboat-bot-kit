@@ -1,0 +1,28 @@
+# On every push: tests everything, plays some games, and builds your bot file. Find the file on GitHub under Actions:
+# open the latest run and download "bot".
+name: Check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install # what rust-toolchain.toml asks for
+      - run: cargo test --workspace --locked
+      - run: cargo arena --games 40
+      - run: cargo check-bot
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bot
+          path: out/bot.wasm
+          if-no-files-found: error

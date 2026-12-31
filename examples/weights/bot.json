@@ -1,0 +1,11 @@
+{
+  "api": 1,
+  "game": "sunboat",
+  "name": "Weights",
+  "about": "Adds up what each tile is worth.",
+  "supports": {
+    "players": [2, 3, 4, 5],
+    "traders": [false, true],
+    "suns": [0, 1]
+  }
+}
