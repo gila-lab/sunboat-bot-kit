@@ -20,6 +20,8 @@ This repository makes a bot for the board game Sunboat. It compiles to one WebAs
   `--repeat ID` to print one game.
 * `cargo check-bot`: builds `out/bot.wasm`, checks it as the site does, and plays games with it. Run it before saying a bot is
   done.
+* Pushing to the main branch builds the file on GitHub and puts it in the latest release (`.github/workflows/check.yml`). The
+  site fetches it from there, so leave the release's name (`bot-` and the commit) and the file's (`bot.wasm`) as they are.
 * `cargo test --workspace`: the rules, the interface, and one game per table for every bot.
 
 ## Rules for the bot

@@ -55,7 +55,7 @@ fn run() -> Result<(), Box<dyn Error>> {
     try_out(&file, games, if given { None } else { Some(&bot) })?;
 
     println!("\nYour bot is ready: {}\n", path.display());
-    println!("Next, load it at https://games.gilalab.dev/bots/make/ and play against it.");
+    println!("Next, push it to GitHub, or load this file at https://games.gilalab.dev/bots/make/ and play against it.");
     if meta.name == "My Bot" {
         println!("Before you submit it, give it a name of its own in bot/bot.json (it is still \"My Bot\").");
     }

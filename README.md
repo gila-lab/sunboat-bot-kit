@@ -31,8 +31,12 @@ there. New to the game? Read [the rules](RULES.md), or
    ```
 
    This plays a few games with the real file, and says where it is: `out/bot.wasm`.
-7. Open the [Make a bot](https://games.gilalab.dev/bots/make/) page, load the file, and play against your bot. It stays on
-   your computer until you submit it.
+7. Push your changes. GitHub tests your bot, builds it, and puts the file in your repository's latest **release**. That
+   takes a few minutes; the **Actions** tab shows how far it is.
+8. Open the [Make a bot](https://games.gilalab.dev/bots/make/) page, paste your repository's address, and play against your
+   bot. Is your repository private? Then load the file there yourself: [see below](#keeping-your-code-private).
+
+In a hurry? You can load `out/bot.wasm` on that page at any time, without pushing. It stays on your computer.
 
 ## Your function
 
@@ -151,19 +155,40 @@ You can start with one table size and add more later.
 
 All of this is on the [Make a bot](https://games.gilalab.dev/bots/make/) page.
 
-1. **Try it.** Load `out/bot.wasm` and play some games.
-2. **Rate it.** The page plays your bot against the site's own bots, in your browser, until its rating is settled. This can take
+1. **Load it.** Paste the address of your GitHub repository. The site fetches the bot from its latest release.
+2. **Try it.** Play some games, or watch it play.
+3. **Rate it.** The page plays your bot against the site's own bots, in your browser, until its rating is settled. This can take
    hours if your bot thinks for long. Until it is settled, games against your bot don't change anyone's rating.
-3. **Submit it.** You can add a picture and a link to your code. A person looks at every new bot before others can play it.
-   Then people find it under **Community bots**, with your name.
+4. **Submit it.** You can add a picture. A person looks at every new bot before others can play it. Then people find it under
+   **Community bots**, with your name and a link to your repository if that is public.
 
-**To update your bot,** build it again and submit the new file. Updates go live without waiting. The name stays, and the rating
-is unsettled until you rate the bot again.
+**To update your bot,** push to your main branch and wait for GitHub to build it. Then press **Refresh from GitHub** next to
+your bot on the same page. The new version is live at once. The name stays, and the rating is unsettled until you rate the
+bot again.
+
+You can change the bot's description, picture and link there at any time, without a new version.
+
+### When the site can't find your bot
+
+* **No release yet.** Open the **Actions** tab. If the last run is red, open it to see what failed. If there are no runs, press
+  the button there that turns Actions on. A release only comes from your main branch.
+* **It gets an old version.** A build that fails makes no release, so the one before stays the latest. The **Actions** tab again.
+* **Your copy is older than this workflow.** Copy [`.github/workflows/check.yml`](.github/workflows/check.yml) from the kit
+  into it.
 
 ## Keeping your code private
 
-You only ever submit the compiled file, so your code stays private if your repository is. Two things to know:
+Every bot on the site has a GitHub repository, and yours can be private. The site can't fetch from a private one, so you
+do that part:
 
+1. Get the file: run `cargo check-bot` and take `out/bot.wasm`, or download `bot.wasm` from your repository's latest release.
+2. Load it on the [Make a bot](https://games.gilalab.dev/bots/make/) page, and give your repository's address when you submit.
+   Do the same for each new version.
+
+Three things to know:
+
+* Only you and the site's admin can see the address of a private repository. If a public one turns private, the site takes its
+  link away.
 * The site sends the compiled file to the browser of anyone who plays your bot. They could copy it and run it elsewhere.
 * A fork of a public repository is always public. Use **Use this template** to make your copy, not **Fork**.
 
@@ -177,7 +202,7 @@ You only ever submit the compiled file, so your code stays private if your repos
 | `gila-bot/` | What turns a bot into a file for the site |
 | `tools/` | `cargo arena` and `cargo check-bot` |
 
-GitHub also checks your bot on every push and builds the file: open the **Actions** tab, then the latest run, and download
-**bot**.
+On every push, [a workflow](.github/workflows/check.yml) tests your bot and builds the file. On your main branch it also makes
+a release, named after the commit it was built from.
 
 The kit is under the [MIT licence](LICENSE): do what you like with it.
