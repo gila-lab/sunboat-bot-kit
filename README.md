@@ -155,7 +155,7 @@ You can start with one table size and add more later.
 
 All of this is on the [Make a bot](https://games.gilalab.dev/bots/make/) page.
 
-1. **Load it.** Paste the address of your GitHub repository. The site fetches the bot from its latest release.
+1. **Load it.** Connect GitHub and pick your repository from the list. The site fetches the bot from its latest release.
 2. **Try it.** Play some games, or watch it play.
 3. **Rate it.** The page plays your bot against the site's own bots, in your browser, until its rating is settled. This can take
    hours if your bot thinks for long. Until it is settled, games against your bot don't change anyone's rating.
@@ -166,7 +166,7 @@ All of this is on the [Make a bot](https://games.gilalab.dev/bots/make/) page.
 your bot on the same page. The new version is live at once. The name stays, and the rating is unsettled until you rate the
 bot again.
 
-You can change the bot's description, picture and link there at any time, without a new version.
+You can change the bot's description, picture and repository there at any time, without a new version.
 
 ### When the site can't find your bot
 
